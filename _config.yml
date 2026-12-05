@@ -1,0 +1,7 @@
+# GitHub Pages: serve the pre-built HTML as-is.
+exclude:
+  - _src
+  - README.md
+  - gymshan-website-updated.zip
+include:
+  - 404.html

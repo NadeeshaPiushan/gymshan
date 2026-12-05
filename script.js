@@ -1,30 +1,47 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-if (toggle && nav) {
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
-}
-document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var WHATSAPP_NUMBER = '94740766572';
 
-document.querySelectorAll('.enquiry-link').forEach(link => {
-  link.addEventListener('click', () => {
-    const interest = document.getElementById('interest');
-    if (interest) interest.value = link.dataset.program;
-  });
-});
+  // Mobile navigation
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
-document.getElementById('contact-form').addEventListener('submit', function (event) {
-  event.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  const interest = document.getElementById('interest').value;
-  const message = document.getElementById('message').value.trim();
-  const text = `Hi Gymshan! My name is ${name}. I'm interested in: ${interest}.${message ? `\n\nA little more about my enquiry: ${message}` : ''}\n\nPlease share more details.`;
-  window.open(`https://wa.me/94740766572?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-});
+  // Footer year
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Pre-select a program in the enquiry form
+  var interest = document.getElementById('interest');
+  document.querySelectorAll('.enquiry-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (interest && link.dataset.program) interest.value = link.dataset.program;
+    });
+  });
+
+  // WhatsApp enquiry form
+  var form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var choice = interest ? interest.value : '';
+      var message = document.getElementById('message').value.trim();
+      var text = 'Hi Gymshan! My name is ' + name + '. I\'m interested in: ' + choice + '.' +
+        (message ? '\n\nA little more about my enquiry: ' + message : '') +
+        '\n\nPlease share more details.';
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  }
+})();
