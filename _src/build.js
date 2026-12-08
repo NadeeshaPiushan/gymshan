@@ -71,6 +71,15 @@ function readPosts() {
   }).filter(p => p.draft !== 'true').sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+
+const ICONS = {
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3h-3.1v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.4a5.9 5.9 0 1 0 5 5.8V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4c-2.4 0-4.4-2-4.4-4.4z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
+};
+const socialLinks = (cls = '') => SITE.social.length ? `<ul class="social-links ${cls}">${SITE.social.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener me" aria-label="Gymshan on ${esc(s.name)}" title="${esc(s.name)}">${ICONS[s.icon] || esc(s.name)}</a></li>`).join('')}</ul>` : '';
+
 // ---------- shared layout ----------
 const NAV = [
   ['/gymnastics/', 'Gymnastics'],
@@ -163,18 +172,16 @@ function header(current) {
 function footer() {
   return `  </main>
   <footer class="footer">
-    <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Gymshan home"><picture><source srcset="/assets/logo-footer.webp" type="image/webp"><img src="/assets/logo-footer.png" alt="Gymshan" class="brand-logo" width="520" height="123" loading="lazy"></picture></a><p>GEARS AND HIGH PERFORMANCE.</p><a class="footer-contact" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">LET'S TALK ON WHATSAPP <span>↗</span></a></div>
+    <div class="footer-main"><a class="brand footer-brand" href="/" aria-label="Gymshan home"><picture><source srcset="/assets/logo-footer.webp" type="image/webp"><img src="/assets/logo-footer.png" alt="Gymshan" class="brand-logo" width="520" height="123" loading="lazy"></picture></a><p>GEARS AND HIGH PERFORMANCE.</p><a class="footer-contact" href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">LET'S TALK ON WHATSAPP <span>↗</span></a>${socialLinks('footer-social')}</div>
     <div class="footer-mid">
       <p>Gymshan is a human performance brand offering gymnastics for kids and adults, calisthenics and hybrid athlete training in Sri Lanka, plus events and performance gear.${SITE.address.addressLocality ? ' Based in ' + esc(SITE.address.addressLocality) + '.' : ''} Call or WhatsApp <a href="tel:${SITE.phone.replace(/\s/g, '')}">${SITE.phone}</a>.</p>
       <div class="footer-links">
-        <span class="footer-col-title">TRAIN</span><span class="footer-col-title">GYMSHAN</span><span class="footer-col-title">LEARN</span>
-        <a href="/gymnastics/">Kids' Gymnastics</a><a href="/about/">Our approach</a><a href="/blog/">Blog</a>
-        <a href="/adult-gymnastics/">Adult Gymnastics</a><a href="/events/">Events</a><a href="/blog/adult-gymnastics-sri-lanka-beginners-guide/">Adult beginners</a>
-        <a href="/calisthenics/">Calisthenics</a><a href="/gear/">Gear</a><a href="/blog/calisthenics-for-beginners-sri-lanka/">Calisthenics plan</a>
-        <a href="/hybrid-training/">Hybrid Training</a><a href="/contact/">Contact</a><a href="/blog/what-is-hybrid-training/">Hybrid training</a>
+        <div><span class="footer-col-title">TRAIN</span><a href="/gymnastics/">Kids' Gymnastics</a><a href="/adult-gymnastics/">Adult Gymnastics</a><a href="/calisthenics/">Calisthenics</a><a href="/hybrid-training/">Hybrid Training</a></div>
+        <div><span class="footer-col-title">GYMSHAN</span><a href="/about/">Our approach</a><a href="/events/">Events</a><a href="/gear/">Gear</a><a href="/contact/">Contact</a></div>
+        <div><span class="footer-col-title">LEARN</span><a href="/blog/">Blog</a><a href="/blog/adult-gymnastics-sri-lanka-beginners-guide/">Adult beginners</a><a href="/blog/calisthenics-for-beginners-sri-lanka/">Calisthenics plan</a><a href="/blog/what-is-hybrid-training/">Hybrid training</a></div>
       </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> GYMSHAN. ALL RIGHTS RESERVED.</span>${SITE.social.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name.toUpperCase())}</a>`).join('')}<span>BUILT AROUND MOVEMENT.</span><a href="#main">BACK TO TOP ↑</a></div>
+    <div class="footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> GYMSHAN. ALL RIGHTS RESERVED.</span><span>BUILT AROUND MOVEMENT.</span><a href="#main">BACK TO TOP ↑</a></div>
   </footer>
   <script src="/script.js?v=${SITE.version}" defer></script>
 </body>
@@ -186,7 +193,7 @@ const OPTIONS = ['Kids’ Gymnastics', 'Adults’ Gymnastics', 'Calisthenics', '
 function contactSection(opts = {}) {
   const sel = opts.select || '';
   return `<section class="contact section-pad page-contact" id="contact">
-      <div class="contact-top"><p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT STEP STARTS HERE</p><h2>${opts.heading || 'READY TO<br><span>GET MOVING?</span>'}</h2><p>${opts.text || 'Tell us what you want to work on. We’ll help you find the right program, class time, event or gear.'}</p><p>Prefer to call? <a href="tel:${SITE.phone.replace(/\s/g, '')}"><strong>${SITE.phone}</strong></a></p></div>
+      <div class="contact-top"><p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT STEP STARTS HERE</p><h2>${opts.heading || 'READY TO<br><span>GET MOVING?</span>'}</h2><p>${opts.text || 'Tell us what you want to work on. We’ll help you find the right program, class time, event or gear.'}</p><p>Prefer to call? <a href="tel:${SITE.phone.replace(/\s/g, '')}"><strong>${SITE.phone}</strong></a></p>${SITE.social.length ? `<p class="follow-label">FOLLOW GYMSHAN</p>${socialLinks('contact-social')}` : ''}</div>
       <form class="contact-form" id="contact-form">
         <label for="name">YOUR NAME</label><input id="name" name="name" type="text" placeholder="How should we call you?" autocomplete="name" required>
         <label for="interest">I'M INTERESTED IN</label>

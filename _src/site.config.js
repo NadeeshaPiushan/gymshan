@@ -18,8 +18,13 @@ module.exports = {
   geo: null, // e.g. { latitude: 6.8935, longitude: 79.8587 }
 
   // Add your real profiles, e.g. { name: 'Instagram', url: 'https://www.instagram.com/yourhandle' }
-  social: [],
+  social: [
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/gymshancom' },
+    { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/gymshancom' },
+    { name: 'TikTok', icon: 'tiktok', url: 'https://www.tiktok.com/@gymshan.com' },
+    { name: 'X', icon: 'x', url: 'https://x.com/Gymshan' },
+  ],
 
   updated: '2026-12-06', // last-modified date used in sitemap.xml for main pages
-  version: '2',          // bump to force browsers to reload styles.css / script.js
+  version: '3',          // bump to force browsers to reload styles.css / script.js
 };

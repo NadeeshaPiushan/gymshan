@@ -105,3 +105,14 @@ h1,h2,h3{overflow-wrap:break-word}
 @media(max-width:700px){.contact h2,.about h2{font-size:clamp(46px,12.5vw,90px)}.manifesto-content{max-width:100%}.level-list li{grid-template-columns:1fr}.page-hero h1{font-size:clamp(42px,12vw,96px)}}
 .content-section .eyebrow{color:#5c6878}.content-section.dark .eyebrow{color:#9ba9ba}
 .gear-photo-one{background-position:0 center!important}
+/* social links */
+.social-links{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.social-links a{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);color:#fff;transition:background .2s,border-color .2s,transform .2s}
+.social-links a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.social-links svg{width:18px;height:18px}
+.contact-social a{border-color:rgba(255,255,255,.55)}
+.contact-social a:hover{background:var(--ink);border-color:var(--ink)}
+.follow-label{font-size:11px;font-weight:700;letter-spacing:.16em;margin:28px 0 12px;color:#e3f0ff}
+@media(max-width:700px){.footer-social{order:4;width:100%}}
+.footer-links>div{display:flex;flex-direction:column;gap:10px}
+@media(max-width:700px){.footer-links{grid-template-columns:1fr 1fr;gap:28px 30px}}
