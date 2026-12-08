@@ -148,6 +148,8 @@ function head(p) {
   <link rel="preconnect" href="https://images.pexels.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=${SITE.version}">
+  ${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.ga4Id}');</script>` : ''}
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>`;
 }
@@ -181,7 +183,7 @@ function footer() {
         <div><span class="footer-col-title">LEARN</span><a href="/blog/">Blog</a><a href="/blog/adult-gymnastics-sri-lanka-beginners-guide/">Adult beginners</a><a href="/blog/calisthenics-for-beginners-sri-lanka/">Calisthenics plan</a><a href="/blog/what-is-hybrid-training/">Hybrid training</a></div>
       </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> GYMSHAN. ALL RIGHTS RESERVED.</span><span>BUILT AROUND MOVEMENT.</span><a href="#main">BACK TO TOP ↑</a></div>
+    <div class="footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> GYMSHAN. ALL RIGHTS RESERVED.</span><a href="/privacy/">PRIVACY</a><span>BUILT AROUND MOVEMENT.</span><a href="#main">BACK TO TOP ↑</a></div>
   </footer>
   <script src="/script.js?v=${SITE.version}" defer></script>
 </body>

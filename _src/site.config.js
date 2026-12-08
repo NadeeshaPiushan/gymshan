@@ -25,6 +25,9 @@ module.exports = {
     { name: 'X', icon: 'x', url: 'https://x.com/Gymshan' },
   ],
 
+  // Google Analytics 4 Measurement ID (looks like 'G-XXXXXXXXXX'). Leave empty to turn tracking off.
+  ga4Id: 'G-DKB9BSTXN8',
+
   updated: '2026-12-06', // last-modified date used in sitemap.xml for main pages
-  version: '3',          // bump to force browsers to reload styles.css / script.js
+  version: '4',          // bump to force browsers to reload styles.css / script.js
 };

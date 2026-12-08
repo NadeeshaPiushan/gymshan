@@ -459,6 +459,36 @@ const contact = ({ contactSection, SITE }) => ({
     ${contactSection({ heading: 'TELL US WHAT<br><span>YOU’RE AFTER.</span>' })}`,
 });
 
+
+const privacy = ({ SITE }) => ({
+  path: '/privacy/', nav: '/privacy/', title: 'Privacy Policy | Gymshan', priority: '0.2',
+  description: 'How gymshan.com uses Google Analytics and how enquiries sent through the website and WhatsApp are handled.',
+  crumbs: [['/privacy/', 'Privacy']],
+  body: `
+    <section class="page-hero plain">
+      <div class="page-hero-content">
+        <ol class="breadcrumb"><li><a href="/">Home</a></li><li>Privacy</li></ol>
+        <h1>Privacy<br><span>policy.</span></h1>
+        <p class="lead">Last updated 8 December 2026.</p>
+      </div>
+    </section>
+    <section class="content-section section-pad">
+      <div class="prose" style="max-width:760px">
+        <h2>Who we are</h2>
+        <p>This website, gymshan.com, is run by Gymshan in Sri Lanka. You can contact us on WhatsApp or by phone at <a href="tel:${SITE.phone.replace(/\s/g, '')}">${SITE.phone}</a>.</p>
+        <h2>Website analytics</h2>
+        <p>We use <strong>Google Analytics</strong> to understand how people use this website, for example how many people visit, which pages they view, where they came from (such as a search engine or social media), and which buttons they click (such as the WhatsApp enquiry button). Google Analytics uses cookies and collects information such as your approximate location, device, browser and pages viewed. We use this information only in aggregate to improve the website and our services. We do not use it to identify you personally.</p>
+        <p>Google processes this data under its own privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. You can block analytics cookies in your browser settings, or install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>.</p>
+        <h2>Enquiries</h2>
+        <p>The enquiry form on this website does not store anything on our website. When you press “Enquire on WhatsApp”, it opens WhatsApp with your message ready to send. If you send it, we receive your name, phone number and message through WhatsApp and use them only to reply to your enquiry and help you with our programs, events or gear. WhatsApp’s own privacy policy also applies.</p>
+        <h2>Your choices</h2>
+        <p>You can ask us at any time to tell you what information we hold about you from your enquiries, to correct it or to delete it. Just message or call us using the details above.</p>
+        <h2>Changes</h2>
+        <p>We may update this policy from time to time. The latest version will always be on this page.</p>
+      </div>
+    </section>`,
+});
+
 const notFound = () => ({
   path: '/404.html', file: '404.html', noindex: true, nav: '', title: 'Page not found | Gymshan', description: 'This page could not be found.',
   body: `
@@ -472,4 +502,4 @@ const notFound = () => ({
     </section>`,
 });
 
-module.exports = { IMG, pages: [home, kids, adults, cali, hybrid, blogIndex, events, gear, about, contact, notFound] };
+module.exports = { IMG, pages: [home, kids, adults, cali, hybrid, blogIndex, events, gear, about, contact, privacy, notFound] };
