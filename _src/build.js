@@ -38,13 +38,22 @@ function inline(t) {
 }
 function markdown(md) {
   const lines = md.replace(/\r/g, '').split('\n');
-  let html = '', para = [], list = null;
+  let html = '', para = [], list = null, table = null;
+  const flushTable = () => { if (table) { html += `<div class="table-wrap"><table><thead><tr>${table.head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>\n`; table = null; } };
   const flushPara = () => { if (para.length) { html += `<p>${inline(para.join(' '))}</p>\n`; para = []; } };
   const flushList = () => { if (list) { html += `<${list.type}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.type}>\n`; list = null; } };
   for (const raw of lines) {
     const line = raw.trimEnd();
     let m;
-    if (!line.trim()) { flushPara(); flushList(); continue; }
+    if (!line.trim()) { flushPara(); flushList(); flushTable(); continue; }
+    if (/^\|.*\|$/.test(line.trim())) {
+      flushPara(); flushList();
+      const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      if (!table) { table = { head: cells(line), rows: [] }; continue; }
+      if (/^\|?\s*:?-{2,}/.test(line.trim())) continue;
+      table.rows.push(cells(line)); continue;
+    }
+    flushTable();
     if ((m = line.match(/^(#{2,4})\s+(.*)$/))) { flushPara(); flushList(); const n = m[1].length; html += `<h${n}>${inline(m[2])}</h${n}>\n`; continue; }
     if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); flushList(); html += `<blockquote><p>${inline(m[1])}</p></blockquote>\n`; continue; }
     if ((m = line.match(/^[-*]\s+(.*)$/))) { flushPara(); if (!list || list.type !== 'ul') { flushList(); list = { type: 'ul', items: [] }; } list.items.push(m[1]); continue; }
@@ -52,7 +61,7 @@ function markdown(md) {
     if (list && /^\s{2,}/.test(raw)) { list.items[list.items.length - 1] += ' ' + line.trim(); continue; }
     flushList(); para.push(line.trim());
   }
-  flushPara(); flushList();
+  flushPara(); flushList(); flushTable();
   return html;
 }
 function readPosts() {
@@ -240,7 +249,7 @@ for (const post of posts) {
   const related = posts.filter(x => x.slug !== post.slug).slice(0, 3);
   const cover = IMG(post.image, 1400);
   const p = {
-    path: post.path, nav: '/blog/', title: `${post.title} | Gymshan`, ogTitle: post.title, description: post.description, ogType: 'article', ogImage: cover, preload: cover,
+    path: post.path, nav: '/blog/', title: post.metaTitle || `${post.title} | Gymshan`, ogTitle: post.title, description: post.description, ogType: 'article', ogImage: cover, preload: cover,
     crumbs: [['/blog/', 'Blog'], [post.path, post.title]],
     schema: {
       '@type': 'BlogPosting', headline: post.title, description: post.description, image: cover,

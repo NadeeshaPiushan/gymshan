@@ -29,5 +29,5 @@ module.exports = {
   ga4Id: 'G-DKB9BSTXN8',
 
   updated: '2026-12-06', // last-modified date used in sitemap.xml for main pages
-  version: '4',          // bump to force browsers to reload styles.css / script.js
+  version: '5',          // bump to force browsers to reload styles.css / script.js
 };

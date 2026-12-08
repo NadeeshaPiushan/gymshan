@@ -116,3 +116,11 @@ h1,h2,h3{overflow-wrap:break-word}
 @media(max-width:700px){.footer-social{order:4;width:100%}}
 .footer-links>div{display:flex;flex-direction:column;gap:10px}
 @media(max-width:700px){.footer-links{grid-template-columns:1fr 1fr;gap:28px 30px}}
+/* blog tables */
+.prose .table-wrap{overflow-x:auto;margin:26px 0 30px;-webkit-overflow-scrolling:touch}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.prose thead th{background:var(--ink);color:#fff;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.02em;font-size:18px;text-align:left;padding:12px 16px}
+.prose tbody th,.prose tbody td{padding:12px 16px;border-bottom:1px solid #e3e8ee;vertical-align:top;text-align:left}
+.prose tbody th{font-weight:700;color:var(--ink);background:var(--paper);white-space:nowrap}
+.prose tbody tr:nth-child(even) td{background:#fafbfc}
+@media(max-width:700px){.prose table{min-width:0;font-size:13.5px;line-height:1.5}.prose thead th{font-size:15px;padding:10px 8px}.prose tbody th,.prose tbody td{padding:10px 8px}.prose tbody th{white-space:normal;width:30%}}
